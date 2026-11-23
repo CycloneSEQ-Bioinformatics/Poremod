@@ -177,7 +177,7 @@ The four layer titles are `tag_set`, `MM grammar`, `MM semantics` and `ML`, prin
                                 {
                                     "read_id": "r1",
                                     "tag": "MM",
-                                    "reason": "invalid modification tag `MM`: delta list refers past end of sequence"
+                                    "reason": "MM segment `C+m,9` addresses the 10th C, but the read's SEQ holds only 4 C bases"
                                 }
                             ]
                         }
@@ -489,8 +489,10 @@ MM:Z:C+m,9;	ML:B:C,128
 MM semantics: 1 error
     mm_position_unresolved  error  1
       position_unresolved  count=1
-        ERROR   r1  MM  invalid modification tag `MM`: delta list refers past end of sequence
+        ERROR   r1  MM  MM segment `C+m,9` addresses the 10th C, but the read's SEQ holds only 4 C bases
 ```
+
+The reason names the segment, the ordinal its delta list addressed, and how many canonical bases the read actually holds -- the tag itself is fine, the read is too short. A read with no such base at all reads `MM segment \`C+m,0\` addresses the 1st C, but the read's SEQ holds no C base`; an `N` segment is a wildcard, so its ordinal counts positions and the count is the read's length (`MM segment \`N+m,16\` addresses the 17th position, but the read's SEQ holds only 16 bases`).
 
 This is the one semantic-layer error. It leaves the site table incomplete, so the `ml` layer does not run: note `mod_code_counts: m=1` alongside `ML: ok` despite the one-byte ML array.
 
