@@ -1,3 +1,5 @@
+<p align="center"><img src="images/poremod2_logo.png" alt="poremod2 logo" width="360"></p>
+
 # poremod
 
 A high-level base-modification analysis toolkit built on `rust_modbam`:
