@@ -59,7 +59,9 @@ ARCHFLAGS="-arch arm64" pip install poremod-*.whl
 
 Python 3.14 needs no workaround (`mappy` ships an arm64 wheel there).
 
-On Linux the wheel requires glibc 2.28 or newer.
+On Linux, two wheels are published for each architecture: manylinux_2_17
+(requires glibc 2.17 or newer) and manylinux_2_28 (requires glibc 2.28 or
+newer). pip selects the wheel matching your system's glibc automatically.
 
 Do not install the standalone `rust-modbam` package alongside poremod --
 the wheel already bundles the `rust_modbam` extension module, and both
